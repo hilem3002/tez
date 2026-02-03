@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Tez</string>
+    <string name="welcome">Hoşgeldin</string>
+    <string name="username_or_email">Kullanıcı adı ya da e-posta</string>
+    <string name="password">Şifre</string>
+    <string name="example_email">ornek123@gmail.com</string>
+    <string name="example_password">sifre1234</string>
+    <string name="sing_in">Giriş yap</string>
+    <string name="sign_up">Kayıt ol</string>
 </resources>
