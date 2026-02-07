@@ -59,7 +59,8 @@ fun SignIn() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .wrapContentHeight()
+                .wrapContentHeight(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -103,7 +104,6 @@ fun SignIn() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp)
                     .wrapContentHeight()
             ) {
                 Text(
