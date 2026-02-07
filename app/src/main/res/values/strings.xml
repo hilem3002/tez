@@ -7,4 +7,10 @@
     <string name="example_password">sifre1234</string>
     <string name="sing_in">Giriş yap</string>
     <string name="sign_up">Kayıt ol</string>
+    <string name="name_surname">İsim ve Soyisim</string>
+    <string name="email">E-posta</string>
+    <string name="password_again">Şifre tekrar</string>
+    <string name="username">Kullanıcı adı</string>
+    <string name="example_username">kullaniciadi</string>
+    <string name="sign_up_password_warning">Şifre en az 8 karakterden oluşmalı ve en az bir harf ve sayı içermeli.</string>
 </resources>
