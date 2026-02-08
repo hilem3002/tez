@@ -39,7 +39,7 @@ import com.example.tez.R
 import com.example.tez.ui.theme.Typography
 
 @Composable
-fun SingUp() {
+fun SignUp() {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -328,5 +328,5 @@ fun SingUp() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignUp() {
-    SingUp()
+    SignUp()
 }
