@@ -13,4 +13,6 @@
     <string name="username">Kullanıcı adı</string>
     <string name="example_username">kullaniciadi</string>
     <string name="sign_up_password_warning">Şifre en az 8 karakterden oluşmalı ve en az bir harf ve sayı içermeli.</string>
+    <string name="finish">Bitir</string>
+    <string name="next">Sonraki</string>
 </resources>
