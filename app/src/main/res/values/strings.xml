@@ -19,4 +19,6 @@
     <string name="skip_the_intro">Tanıtımı atla</string>
     <string name="evaluate_with_ai_title">Sınavlarını yapay zeka ile değerlendir</string>
     <string name="evaluate_with_ai_description">Cevap anahtarını ve sınav kağıtlarını yükle, sıbavla ilgili tüm sonulara eriş</string>
+    <string name="detect_potential_copies_title">Potansiyel kopyaları tespit et</string>
+    <string name="evaluate_exam_success_title">Sınav başarısını analiz et</string>
 </resources>

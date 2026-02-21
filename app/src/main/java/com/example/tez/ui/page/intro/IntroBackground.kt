@@ -33,9 +33,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
+import com.example.tez.viewmodel.intro.IntroViewmodel
 
 @Composable
-fun IntroBackground() {
+fun IntroBackground(
+    introViewmodel: IntroViewmodel
+) {
     Column(
         modifier = Modifier
             .fillMaxSize(),
@@ -54,7 +57,9 @@ fun IntroBackground() {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 TextButton(
-                    onClick = {TODO()},
+                    onClick = {
+                        introViewmodel.onClickSkip()
+                    },
                     modifier = Modifier
                         .align(Alignment.End),
                     content = {
@@ -66,7 +71,19 @@ fun IntroBackground() {
                         )
                     }
                 )
-                IntroInfo()
+                when (introViewmodel.introStep) {
+                    0 -> IntroInfo(
+                        title = stringResource(R.string.evaluate_with_ai_title),
+                        image = painterResource(R.drawable.ic_launcher_background)
+                    )
+                    1 -> IntroInfo(
+                        title = stringResource(R.string.detect_potential_copies_title),
+                    )
+                    2 -> IntroInfo(
+                        title = stringResource(R.string.evaluate_exam_success_title)
+                    )
+                    3 -> introViewmodel.onClickSkip()
+                }
             }
         }
         Box(
@@ -81,7 +98,9 @@ fun IntroBackground() {
                 shape = CircleShape
             ) {
                 IconButton(
-                    onClick = {TODO()},
+                    onClick = {
+                        introViewmodel.onClickNext()
+                    },
                     modifier = Modifier
                         .fillMaxSize()
                 ) {
@@ -98,30 +117,30 @@ fun IntroBackground() {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Card(
-                    modifier = Modifier
-                        .size(12.dp),
-                    shape = CircleShape
-                ) {}
-                Card(
-                    modifier = Modifier
-                        .size(12.dp),
-                    shape = CircleShape
-                ) {}
-                Card(
-                    modifier = Modifier
-                        .size(12.dp),
-                    shape = CircleShape
-                ) {}
+                repeat(3) { index ->
+                    StepCircle(
+                        isActive = index == introViewmodel.introStep
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
+fun StepCircle(
+    isActive : Boolean
+) {
+    Card(
+        modifier = Modifier
+            .size(12.dp),
+        shape = CircleShape
+    ) {}
+}
+
+@Composable
 fun IntroInfo(
     title: String = stringResource(R.string.evaluate_with_ai_title),
-    description: String = stringResource(R.string.evaluate_with_ai_description),
     image : Painter = painterResource(R.drawable.ic_launcher_background)
 ) {
     Column(
@@ -135,13 +154,15 @@ fun IntroInfo(
             fontWeight = FontWeight.Bold,
             fontFamily = Typography.bodyLarge.fontFamily,
             fontSize = 32.sp,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth(0.84f)
         )
         Text(
             modifier = Modifier
                 .padding(top = 16.dp)
                 .fillMaxWidth(0.64f),
-            text = description,
+            text = stringResource(R.string.evaluate_with_ai_description),
             fontFamily = Typography.bodyLarge.fontFamily,
             fontSize = 12.sp,
             textAlign = TextAlign.Center
@@ -159,5 +180,7 @@ fun IntroInfo(
 @Composable
 @Preview(showBackground = true)
 fun PreviewIntroBackground() {
-    IntroBackground()
+    IntroBackground(
+        introViewmodel = IntroViewmodel()
+    )
 }
