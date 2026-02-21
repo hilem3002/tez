@@ -13,11 +13,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -35,9 +35,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
+import com.example.tez.viewmodel.sign.SignInViewmodel
 
 @Composable
-fun SignIn() {
+fun SignIn(
+    signInViewmodel: SignInViewmodel
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -77,11 +80,18 @@ fun SignIn() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { usernameOrEmail ->
+                        signInViewmodel.usernameOrEmail = usernameOrEmail
                     },
-                    value = stringResource(R.string.example_email),
+                    value = signInViewmodel.usernameOrEmail,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.username_or_email),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -116,15 +126,22 @@ fun SignIn() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { password ->
+                        signInViewmodel.password = password
                     },
-                    value = stringResource(R.string.example_password),
+                    value = signInViewmodel.password,
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
                     ),
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.example_password),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.Lock,
@@ -152,7 +169,7 @@ fun SignIn() {
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    TODO()
+                    signInViewmodel.onClickSingIn()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -187,7 +204,7 @@ fun SignIn() {
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    TODO()
+                    signInViewmodel.onClickSignUp()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -205,5 +222,7 @@ fun SignIn() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewSingIn() {
-    SignIn()
+    SignIn(
+        signInViewmodel = SignInViewmodel()
+    )
 }

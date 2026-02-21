@@ -37,9 +37,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
+import com.example.tez.viewmodel.sign.SingUpViewmodel
 
 @Composable
-fun SignUp() {
+fun SignUp(
+    singUpViewmodel: SingUpViewmodel
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -79,11 +82,18 @@ fun SignUp() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { nameSurname ->
+                        singUpViewmodel.nameSurname = nameSurname
                     },
-                    value = stringResource(R.string.name_surname),
+                    value = singUpViewmodel.nameSurname,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.name_surname),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -118,11 +128,18 @@ fun SignUp() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { email ->
+                        singUpViewmodel.email = email
                     },
-                    value = stringResource(R.string.example_email),
+                    value = singUpViewmodel.email,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.example_email),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -157,11 +174,18 @@ fun SignUp() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { username ->
+                        singUpViewmodel.username = username
                     },
-                    value = stringResource(R.string.example_username),
+                    value = singUpViewmodel.username,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.example_username),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -196,11 +220,18 @@ fun SignUp() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { password ->
+                        singUpViewmodel.password = password
                     },
-                    value = stringResource(R.string.example_password),
+                    value = singUpViewmodel.password,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.example_password),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -235,11 +266,18 @@ fun SignUp() {
                 TextField(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
-                    onValueChange = {
-                        TODO()
+                        .height(56.dp),
+                    onValueChange = { passwordAgain ->
+                        singUpViewmodel.passwordAgain = passwordAgain
                     },
-                    value = stringResource(R.string.example_password),
+                    value = singUpViewmodel.passwordAgain,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.example_password),
+                            fontFamily = Typography.bodyLarge.fontFamily,
+                            fontSize = 12.sp
+                        )
+                    },
                     textStyle = TextStyle(
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 12.sp,
@@ -275,7 +313,7 @@ fun SignUp() {
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    TODO()
+                    singUpViewmodel.onClickSingUp()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -310,7 +348,7 @@ fun SignUp() {
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    TODO()
+                    singUpViewmodel.omClikeSingIn()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -328,5 +366,7 @@ fun SignUp() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignUp() {
-    SignUp()
+    SignUp(
+        singUpViewmodel = SingUpViewmodel()
+    )
 }
