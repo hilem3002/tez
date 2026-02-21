@@ -348,7 +348,7 @@ fun SignUp(
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    singUpViewmodel.omClikeSingIn()
+                    singUpViewmodel.omClickSingIn()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {

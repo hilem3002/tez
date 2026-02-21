@@ -22,7 +22,7 @@ class SingUpViewmodel : ViewModel() {
         }
     }
 
-    fun omClikeSingIn() {
+    fun omClickSingIn() {
         TODO()
     }
 
