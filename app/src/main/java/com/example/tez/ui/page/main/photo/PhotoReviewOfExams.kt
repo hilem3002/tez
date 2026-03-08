@@ -1,4 +1,4 @@
-package com.example.tez.ui.page.main
+package com.example.tez.ui.page.main.photo
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -87,7 +88,7 @@ fun PhotoReviewOfExams() {
             HorizontalPager(
                 modifier = Modifier
                     .fillMaxSize(),
-                state = androidx.compose.foundation.pager.rememberPagerState(pageCount = {10})
+                state = rememberPagerState(pageCount = {10})
             ) {
                 LazyColumn(
                     modifier = Modifier
