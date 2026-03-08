@@ -21,4 +21,11 @@
     <string name="evaluate_with_ai_description">Cevap anahtarını ve sınav kağıtlarını yükle, sıbavla ilgili tüm sonulara eriş</string>
     <string name="detect_potential_copies_title">Potansiyel kopyaları tespit et</string>
     <string name="evaluate_exam_success_title">Sınav başarısını analiz et</string>
+    <string name="detect_copy">Kopya denetle</string>
+    <string name="view_exams">Sınavları görüntüle</string>
+    <string name="highest_scores">En yüksek puanlılar</string>
+    <string name="student_info">Öğrenci bilgileri</string>
+    <string name="group_title">sınıf:</string>
+    <string name="no_title">no:</string>
+    <string name="name_title">isim:</string>
 </resources>
