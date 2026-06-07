@@ -28,4 +28,19 @@
     <string name="group_title">sınıf:</string>
     <string name="no_title">no:</string>
     <string name="name_title">isim:</string>
+    <string name="assess_all">tümünü değerlendir</string>
+    <string name="exam">sınav</string>
+    <string name="search_exam_or_group">Sınav ya da sınıf ara</string>
+    <string name="groups">Sınıflar</string>
+    <string name="score">puan</string>
+    <string name="exams">sınavlar</string>
+    <string name="enter_exam_info">Sınav bilgilerini gir</string>
+    <string name="no">No</string>
+    <string name="example_no">1234</string>
+    <string name="continue_to_photos">Devam et</string>
+    <string name="clear">Temizle</string>
+    <string name="add_group">Sınıf ekle</string>
+    <string name="group_name">Sınıf adı</string>
+    <string name="example_group_name">Sınıf 1</string>
+    <string name="enter_group_name">Sınıf ismini gir!</string>
 </resources>

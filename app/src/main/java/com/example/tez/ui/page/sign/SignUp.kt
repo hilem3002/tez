@@ -1,5 +1,7 @@
 package com.example.tez.ui.page.sign
 
+import android.annotation.SuppressLint
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,22 +28,32 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
-import com.example.tez.viewmodel.sign.SingUpViewmodel
+import com.example.tez.ui.view.Screen
+import com.example.tez.viewmodel.sign.SignUpViewmodel
 
 @Composable
 fun SignUp(
-    singUpViewmodel: SingUpViewmodel
+    signUpViewmodel: SignUpViewmodel,
+    controller: NavController,
+    appController: NavController
 ) {
     Column(
         modifier = Modifier
@@ -84,9 +96,9 @@ fun SignUp(
                         .padding(top = 6.dp)
                         .height(56.dp),
                     onValueChange = { nameSurname ->
-                        singUpViewmodel.nameSurname = nameSurname
+                        signUpViewmodel.nameSurname = nameSurname
                     },
-                    value = singUpViewmodel.nameSurname,
+                    value = signUpViewmodel.nameSurname,
                     placeholder = {
                         Text(
                             text = stringResource(R.string.name_surname),
@@ -130,9 +142,9 @@ fun SignUp(
                         .padding(top = 6.dp)
                         .height(56.dp),
                     onValueChange = { email ->
-                        singUpViewmodel.email = email
+                        signUpViewmodel.email = email
                     },
-                    value = singUpViewmodel.email,
+                    value = signUpViewmodel.email,
                     placeholder = {
                         Text(
                             text = stringResource(R.string.example_email),
@@ -176,9 +188,9 @@ fun SignUp(
                         .padding(top = 6.dp)
                         .height(56.dp),
                     onValueChange = { username ->
-                        singUpViewmodel.username = username
+                        signUpViewmodel.username = username
                     },
-                    value = singUpViewmodel.username,
+                    value = signUpViewmodel.username,
                     placeholder = {
                         Text(
                             text = stringResource(R.string.example_username),
@@ -222,9 +234,9 @@ fun SignUp(
                         .padding(top = 6.dp)
                         .height(56.dp),
                     onValueChange = { password ->
-                        singUpViewmodel.password = password
+                        signUpViewmodel.password = password
                     },
-                    value = singUpViewmodel.password,
+                    value = signUpViewmodel.password,
                     placeholder = {
                         Text(
                             text = stringResource(R.string.example_password),
@@ -268,9 +280,9 @@ fun SignUp(
                         .fillMaxWidth()
                         .height(56.dp),
                     onValueChange = { passwordAgain ->
-                        singUpViewmodel.passwordAgain = passwordAgain
+                        signUpViewmodel.passwordAgain = passwordAgain
                     },
-                    value = singUpViewmodel.passwordAgain,
+                    value = signUpViewmodel.passwordAgain,
                     placeholder = {
                         Text(
                             text = stringResource(R.string.example_password),
@@ -308,14 +320,19 @@ fun SignUp(
                 .fillMaxWidth()
                 .wrapContentHeight()
         ) {
+            OnSignUp(
+                signUpViewmodel = signUpViewmodel,
+                appController = appController
+            )
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    singUpViewmodel.onClickSingUp()
+                    signUpViewmodel.onClickSingUp()
                 },
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                enabled = !signUpViewmodel.isSignUpProcess
             ) {
                 Text(
                     text = stringResource(R.string.sign_up),
@@ -348,7 +365,7 @@ fun SignUp(
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    singUpViewmodel.omClickSingIn()
+                    controller.navigateUp()
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -363,10 +380,35 @@ fun SignUp(
     }
 }
 
+@Composable
+fun OnSignUp(
+    signUpViewmodel: SignUpViewmodel,
+    appController : NavController
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            signUpViewmodel.isSignUpSucceed.collect { signUpSuccess ->
+                when(signUpSuccess) {
+                    true -> appController.navigate(Screen.AppScreen.MainScreen.route)
+                    false -> {
+                        Toast.makeText(context, "Kayıt sırasında bir hata oluştu", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                signUpViewmodel.isSignUpProcess = false
+            }
+        }
+    }
+}
+
+/*@SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignUp() {
     SignUp(
-        singUpViewmodel = SingUpViewmodel()
+        signUpViewmodel = SignUpViewmodel(),
+        controller = rememberNavController(),
+        appController = rememberNavController()
     )
-}
+}*/

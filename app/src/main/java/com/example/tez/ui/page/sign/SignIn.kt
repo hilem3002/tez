@@ -1,5 +1,7 @@
 package com.example.tez.ui.page.sign
 
+import android.annotation.SuppressLint
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,22 +26,33 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
+import com.example.tez.ui.view.Screen
 import com.example.tez.viewmodel.sign.SignInViewmodel
+import com.example.tez.viewmodel.sign.SignUpViewmodel
 
 @Composable
 fun SignIn(
-    signInViewmodel: SignInViewmodel
+    signInViewmodel: SignInViewmodel,
+    controller: NavController,
+    appController: NavController
 ) {
     Column(
         modifier = Modifier
@@ -164,6 +177,10 @@ fun SignIn(
                 .fillMaxWidth()
                 .wrapContentHeight()
         ) {
+            OnSignIn(
+                signInViewmodel = signInViewmodel,
+                appController = appController
+            )
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -171,7 +188,8 @@ fun SignIn(
                 onClick = {
                     signInViewmodel.onClickSingIn()
                 },
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                enabled = !signInViewmodel.isSignInProcess
             ) {
                 Text(
                     text = stringResource(R.string.sing_in),
@@ -204,7 +222,7 @@ fun SignIn(
                     .fillMaxWidth()
                     .height(56.dp),
                 onClick = {
-                    signInViewmodel.onClickSignUp()
+                    controller.navigate(Screen.SignScreen.SignUp.route)
                 },
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -219,10 +237,35 @@ fun SignIn(
     }
 }
 
+@Composable
+fun OnSignIn(
+    signInViewmodel: SignInViewmodel,
+    appController : NavController
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            signInViewmodel.isSignInSucceed.collect { signInSuccess ->
+                when(signInSuccess) {
+                    true -> appController.navigate(Screen.AppScreen.MainScreen.route)
+                    false -> {
+                        Toast.makeText(context, "Giriş sırasında bir hata oluştu", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                signInViewmodel.isSignInProcess = false
+            }
+        }
+    }
+}
+
+/*@SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true)
 @Composable
 fun PreviewSingIn() {
     SignIn(
-        signInViewmodel = SignInViewmodel()
+        signInViewmodel = SignInViewmodel(),
+        controller = rememberNavController(),
+        appController = rememberNavController()
     )
-}
+}*/

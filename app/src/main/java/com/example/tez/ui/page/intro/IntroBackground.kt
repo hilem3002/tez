@@ -1,6 +1,7 @@
 package com.example.tez.ui.page.intro
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,11 +17,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -31,24 +38,36 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
-import com.example.tez.viewmodel.intro.IntroViewmodel
+import com.example.tez.ui.view.Screen
 
 @Composable
 fun IntroBackground(
-    introViewmodel: IntroViewmodel
+    appController: NavController
 ) {
+
+    var step by remember { mutableIntStateOf(0) }
+
     Column(
         modifier = Modifier
-            .fillMaxSize(),
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.84f),
-            shape = RoundedCornerShape(bottomStart = 48.dp, bottomEnd = 48.dp)
+            shape = RoundedCornerShape(
+                bottomStart = 48.dp,
+                bottomEnd = 48.dp
+            ),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
         ) {
             Column(
                 modifier = Modifier
@@ -58,7 +77,7 @@ fun IntroBackground(
             ) {
                 TextButton(
                     onClick = {
-                        introViewmodel.onClickSkip()
+                        appController.navigate(Screen.AppScreen.SignScreen.route)
                     },
                     modifier = Modifier
                         .align(Alignment.End),
@@ -67,11 +86,12 @@ fun IntroBackground(
                             text = stringResource(R.string.skip_the_intro),
                             fontWeight = FontWeight.Bold,
                             fontFamily = Typography.bodyLarge.fontFamily,
-                            fontSize = 12.sp
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.tertiary
                         )
                     }
                 )
-                when (introViewmodel.introStep) {
+                when (step) {
                     0 -> IntroInfo(
                         title = stringResource(R.string.evaluate_with_ai_title),
                         image = painterResource(R.drawable.ic_launcher_background)
@@ -82,7 +102,7 @@ fun IntroBackground(
                     2 -> IntroInfo(
                         title = stringResource(R.string.evaluate_exam_success_title)
                     )
-                    3 -> introViewmodel.onClickSkip()
+                    3 -> appController.navigate(Screen.AppScreen.SignScreen.route)
                 }
             }
         }
@@ -95,11 +115,14 @@ fun IntroBackground(
                 modifier = Modifier
                     .size(56.dp)
                     .align(Alignment.CenterEnd),
-                shape = CircleShape
+                shape = CircleShape,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             ) {
                 IconButton(
                     onClick = {
-                        introViewmodel.onClickNext()
+                        step++
                     },
                     modifier = Modifier
                         .fillMaxSize()
@@ -107,6 +130,7 @@ fun IntroBackground(
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
                         contentDescription = "next",
+                        tint = MaterialTheme.colorScheme.tertiary
                     )
                 }
             }
@@ -119,7 +143,7 @@ fun IntroBackground(
             ) {
                 repeat(3) { index ->
                     StepCircle(
-                        isActive = index == introViewmodel.introStep
+                        isActive = index <= step
                     )
                 }
             }
@@ -134,7 +158,14 @@ fun StepCircle(
     Card(
         modifier = Modifier
             .size(12.dp),
-        shape = CircleShape
+        shape = CircleShape,
+        colors = CardDefaults.cardColors(
+            if (isActive) {
+                MaterialTheme.colorScheme.tertiary
+            } else {
+                MaterialTheme.colorScheme.onPrimary
+            }
+        )
     ) {}
 }
 
@@ -156,7 +187,8 @@ fun IntroInfo(
             fontSize = 32.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier
-                .fillMaxWidth(0.84f)
+                .fillMaxWidth(0.84f),
+            color = MaterialTheme.colorScheme.background
         )
         Text(
             modifier = Modifier
@@ -165,7 +197,8 @@ fun IntroInfo(
             text = stringResource(R.string.evaluate_with_ai_description),
             fontFamily = Typography.bodyLarge.fontFamily,
             fontSize = 12.sp,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.background
         )
         Image(
             modifier = Modifier
@@ -181,6 +214,6 @@ fun IntroInfo(
 @Preview(showBackground = true)
 fun PreviewIntroBackground() {
     IntroBackground(
-        introViewmodel = IntroViewmodel()
+        appController = rememberNavController()
     )
 }

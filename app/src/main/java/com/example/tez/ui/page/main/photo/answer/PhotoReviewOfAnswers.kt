@@ -1,4 +1,4 @@
-package com.example.tez.ui.page.main.photo
+package com.example.tez.ui.page.main.photo.answer
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -23,16 +23,29 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.tez.R
 import com.example.tez.ui.theme.Typography
+import com.example.tez.ui.view.Screen
+import com.example.tez.viewmodel.main.HomeViewmodel
 
 @Composable
-fun PhotoReviewOfAnswers() {
+fun PhotoReviewOfAnswers(
+    controller: NavController,
+    appController: NavController,
+    homeViewmodel: HomeViewmodel
+) {
+
+    val answerPhotos = homeViewmodel.answerPhotoBitmaps
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -50,7 +63,9 @@ fun PhotoReviewOfAnswers() {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             IconButton(
-                onClick = {TODO()},
+                onClick = {
+                    controller.navigateUp()
+                },
                 content = {
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowLeft,
@@ -59,13 +74,16 @@ fun PhotoReviewOfAnswers() {
                 }
             )
             Text(
-                text = "2 sayfa",
+                text = "${answerPhotos.size} sayfa",
                 fontFamily = Typography.bodyLarge.fontFamily,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
             TextButton(
-                onClick = {TODO()},
+                onClick = {
+                    homeViewmodel.addAGroup()
+                    controller.navigate(Screen.HomeScreen.Home.route)
+                },
                 content = {
                     Text(
                         text = "Ekle",
@@ -84,13 +102,14 @@ fun PhotoReviewOfAnswers() {
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                items(10) {
+                items(answerPhotos.size) { index ->
                     Image(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(1f),
-                        painter = painterResource(R.drawable.ic_launcher_background),
-                        contentDescription = "photo"
+                        bitmap = answerPhotos[index].asImageBitmap(),
+                        contentDescription = "answerPhoto",
+                        contentScale = ContentScale.Crop
                     )
                 }
             }
@@ -109,7 +128,7 @@ fun PhotoReviewOfAnswers() {
                     content = {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "back"
+                            contentDescription = "delete"
                         )
                     }
                 )
@@ -118,8 +137,11 @@ fun PhotoReviewOfAnswers() {
     }
 }
 
-@Composable
+/*@Composable
 @Preview(showBackground = true)
 fun PreviewPhotoReviewOfAnswers() {
-    PhotoReviewOfAnswers()
-}
+    PhotoReviewOfAnswers(
+        controller = rememberNavController(),
+        appController = rememberNavController()
+    )
+}*/

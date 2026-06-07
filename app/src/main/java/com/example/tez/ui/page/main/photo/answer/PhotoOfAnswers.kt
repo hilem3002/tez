@@ -1,8 +1,13 @@
-package com.example.tez.ui.page.main.photo
+package com.example.tez.ui.page.main.photo.answer
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.util.Log
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.ImageProxy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
@@ -29,20 +34,32 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavController
 import com.example.tez.R
+import com.example.tez.ui.page.main.photo.PhotoCard
 import com.example.tez.ui.theme.Typography
+import com.example.tez.ui.view.Screen
+import com.example.tez.viewmodel.main.HomeViewmodel
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.ByteArrayOutputStream
 
 @Composable
-fun PhotoOfAnswers() {
+fun PhotoOfAnswers(
+    controller: NavController,
+    appController: NavController,
+    homeViewmodel: HomeViewmodel
+) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val previewView = remember { PreviewView(context) }
@@ -103,7 +120,9 @@ fun PhotoOfAnswers() {
                 IconButton(
                     modifier = Modifier
                         .wrapContentSize(),
-                    onClick = { TODO() },
+                    onClick = {
+                        controller.navigateUp()
+                    },
                     content = {
                         Icon(
                             modifier = Modifier
@@ -117,7 +136,9 @@ fun PhotoOfAnswers() {
                 TextButton(
                     modifier = Modifier
                         .wrapContentSize(),
-                    onClick = { TODO() },
+                    onClick = {
+                        controller.navigate(Screen.HomeScreen.PhotoReviewOfAnswers.route)
+                    },
                     content = {
                         Text(
                             text = stringResource(R.string.add),
@@ -135,21 +156,64 @@ fun PhotoOfAnswers() {
                 contentAlignment = Alignment.CenterStart
             ) {
                 Button(
-                    onClick = { TODO() },
+                    onClick = {
+                        imageCapture.takePicture(
+                            ContextCompat.getMainExecutor(context),
+                            object : ImageCapture.OnImageCapturedCallback() {
+                                override fun onCaptureSuccess(image: ImageProxy) {
+                                    val buffer = image.planes[0].buffer
+                                    val bytes = ByteArray(buffer.remaining())
+                                    buffer.get(bytes)
+
+                                    var bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                    val rotation = image.imageInfo.rotationDegrees
+                                    if (rotation != 0) {
+                                        val matrix = Matrix()
+                                        matrix.postRotate(rotation.toFloat())
+                                        bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+                                    }
+
+                                    val stream = ByteArrayOutputStream()
+                                    bitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream)
+                                    val byteArray = stream.toByteArray()
+
+                                    val requestBody = byteArray.toRequestBody("image/jpeg".toMediaTypeOrNull())
+                                    val part = MultipartBody.Part.createFormData(
+                                        "answerKeyPhotos",
+                                        "answer_photo_${System.currentTimeMillis()}.jpg",
+                                        requestBody
+                                    )
+
+                                    homeViewmodel.addPhoto(part, bitmap)
+                                    image.close()
+                                }
+
+                                override fun onError(exception: ImageCaptureException) {
+                                    Log.e("PhotoOfAnswers", "Photo capture failed", exception)
+                                }
+                            }
+                        )
+                    },
                     modifier =
                         Modifier
                             .size(64.dp)
                             .align(Alignment.Center),
                     shape = CircleShape
                 ) {}
-                PhotoCard()
+                PhotoCard(
+                    photo = homeViewmodel.lastAnswerPhotoBitmap?.asImageBitmap(),
+                    text = homeViewmodel.answerPhotoCount.toString()
+                )
             }
         }
     }
 }
 
-@Composable
+/*@Composable
 @Preview(showBackground = true)
 fun PreviewPhotoOfAnswers() {
-    PhotoOfAnswers()
-}
+    PhotoOfAnswers(
+        controller = rememberNavController(),
+        appController = rememberNavController()
+    )
+}*/

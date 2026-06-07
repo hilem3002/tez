@@ -1,7 +1,5 @@
 package com.example.tez.ui.page.main.group
 
-import android.graphics.Color
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material3.Button
@@ -29,21 +26,33 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.toColor
+import androidx.navigation.NavController
 import com.example.tez.R
+import com.example.tez.model.dto.group.ResolvedGroupDTO
+import com.example.tez.ui.page.main.ExamCard
 import com.example.tez.ui.theme.Typography
+import com.example.tez.ui.view.Screen
+import com.example.tez.viewmodel.main.GroupViewmodel
 
 @Composable
-fun GroupReview() {
+fun GroupReview(
+    groupViewmodel: GroupViewmodel,
+    controller: NavController,
+    appController: NavController
+) {
+
+    var group by remember{mutableStateOf(groupViewmodel.group.value)}
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -74,7 +83,9 @@ fun GroupReview() {
                         .fillMaxWidth()
                 ) {
                     IconButton(
-                        onClick = {TODO()},
+                        onClick = {
+                            appController.navigateUp()
+                        },
                         content = {
                             Icon(
                                 imageVector = Icons.Default.KeyboardArrowLeft,
@@ -83,7 +94,7 @@ fun GroupReview() {
                         }
                     )
                     Text(
-                        text = "9/A sınıfı matematik",
+                        text = group?.name ?: "",
                         fontFamily = Typography.bodyLarge.fontFamily,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
@@ -136,7 +147,7 @@ fun GroupReview() {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "28 sınav",
+                            text = "${group?.examCount} ${stringResource(R.string.exam)}",
                             fontWeight = FontWeight.Bold,
                             fontFamily = Typography.bodyLarge.fontFamily,
                             fontSize = 13.sp
@@ -148,7 +159,7 @@ fun GroupReview() {
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                text = "84/100",
+                                text = "${groupViewmodel.average}/100",
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = Typography.bodyLarge.fontFamily,
                                 fontSize = 13.sp
@@ -190,7 +201,9 @@ fun GroupReview() {
                         modifier = Modifier
                             .height(38.dp)
                             .width(138.dp),
-                        onClick = {TODO()},
+                        onClick = {
+                            controller.navigate(Screen.GroupScreen.GroupDetails.route)
+                        },
                         content = {
                             Text(
                                 text = stringResource(R.string.view_exams),
@@ -204,7 +217,9 @@ fun GroupReview() {
                     OutlinedButton(
                         modifier = Modifier
                             .size(38.dp),
-                        onClick = {TODO()},
+                        onClick = {
+                            controller.navigate(Screen.GroupScreen.AddExamScreen.route)
+                        },
                         content = {
                             Icon(
                                 imageVector = Icons.Default.Add,
@@ -241,10 +256,13 @@ fun GroupReview() {
     }
 }
 
-@Composable
+/*@Composable
 @Preview(showBackground = true)
 fun PreviewGroupReview() {
-    GroupReview()
-}
+    GroupReview(
+        controller = rememberNavController(),
+        appController = rememberNavController()
+    )
+}*/
 
 
